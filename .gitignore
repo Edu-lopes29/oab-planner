@@ -1,0 +1,29 @@
+# Arquivos pesados e de referência
+*.pdf
+*.xlsx
+*.txt
+*.jpeg
+*.jpg
+*.png
+
+# Backups
+oab-planner.backup*.html
+
+# Node
+node_modules/
+package.json
+package-lock.json
+
+# Scripts temporários
+questoes.js
+
+# Claude
+.claude/
+
+# Windows
+desktop.ini
+Thumbs.db
+
+# Outros
+*.js
+OAB/
