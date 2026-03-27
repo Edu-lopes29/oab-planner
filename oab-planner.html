@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>OAB 46º Exame — Planner</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -40,6 +41,41 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
 .main-tab.active{color:#A78BFA;border-bottom-color:#6C63FF}
 .tab-content{display:none;padding:20px 24px;min-height:calc(100vh - 115px);overflow-x:hidden}
 .tab-content.active{display:block}
+.quiz-container{max-width:780px;margin:0 auto}
+.quiz-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;flex-wrap:wrap;gap:10px}
+.quiz-progress{font-size:0.82rem;color:var(--text2);font-weight:600}
+.quiz-score{font-size:0.82rem;color:var(--text2);background:var(--card);border:1px solid var(--border);padding:4px 14px;border-radius:99px}
+.quiz-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:28px 28px 22px}
+.quiz-disciplina{font-size:0.74rem;font-weight:700;letter-spacing:0.08em;color:#A78BFA;text-transform:uppercase;margin-bottom:12px}
+.quiz-enunciado{font-size:0.97rem;line-height:1.65;color:var(--text);margin-bottom:24px}
+.quiz-alternativas{display:flex;flex-direction:column;gap:10px}
+.quiz-alt{display:flex;align-items:flex-start;gap:12px;padding:13px 16px;border-radius:10px;border:1.5px solid var(--border);background:var(--bg);cursor:pointer;transition:all 0.18s;text-align:left;font-family:inherit;font-size:0.91rem;color:var(--text);line-height:1.5}
+.quiz-alt:hover:not(:disabled){border-color:#6C63FF;background:#6C63FF11}
+.quiz-alt .alt-letter{font-weight:700;min-width:22px;color:#A78BFA;font-size:0.95rem}
+.quiz-alt.correct{border-color:#4CAF50;background:#4CAF5018;color:var(--text)}
+.quiz-alt.wrong{border-color:#F44336;background:#F4433618;color:var(--text)}
+.quiz-alt.show-correct{border-color:#4CAF50;background:#4CAF5018}
+.quiz-alt:disabled{cursor:default}
+.quiz-feedback{margin-top:18px;padding:12px 16px;border-radius:10px;font-size:0.88rem;font-weight:600;display:none}
+.quiz-feedback.correct{background:#4CAF5022;color:#66BB6A;border:1px solid #4CAF5044;display:block}
+.quiz-feedback.wrong{background:#F4433622;color:#EF5350;border:1px solid #F4433644;display:block}
+.quiz-nav{display:flex;align-items:center;justify-content:space-between;margin-top:22px;gap:10px}
+.quiz-result{text-align:center;padding:40px 20px}
+.quiz-result-score{font-size:3rem;font-weight:800;color:#A78BFA;margin-bottom:8px}
+.quiz-result-label{font-size:1rem;color:var(--text2);margin-bottom:24px}
+.quiz-progress-bar{height:6px;background:var(--border);border-radius:99px;margin-bottom:22px;overflow:hidden}
+.quiz-progress-bar-fill{height:100%;background:linear-gradient(90deg,#6C63FF,#A78BFA);border-radius:99px;transition:width 0.4s}
+.quiz-filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px}
+.quiz-select{background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:8px 12px;font-size:0.83rem;font-family:'DM Sans',sans-serif;outline:none;cursor:pointer;transition:border-color 0.2s;flex:1 1 200px;min-width:160px}
+.quiz-select:focus{border-color:#6C63FF}
+.quiz-count{font-size:0.8rem;color:var(--text3);white-space:nowrap}
+.quiz-check{display:flex;align-items:center;gap:6px;font-size:0.82rem;color:var(--text2);cursor:pointer;white-space:nowrap}
+.quiz-coment{margin-top:12px;padding:12px 16px;border-radius:10px;font-size:0.82rem;line-height:1.6;color:var(--text2);background:var(--bg);border:1px solid var(--border)}
+.quiz-materia-tag{display:inline-block;background:#6C63FF22;color:#A78BFA;border-radius:99px;padding:2px 10px;font-size:0.7rem;font-weight:700;margin-bottom:6px}
+.quiz-filters-header{width:100%;font-family:'Outfit',sans-serif;font-size:0.9rem;font-weight:700;color:var(--text);margin-bottom:4px}
+.quiz-filters-stats{display:flex;flex-wrap:wrap;gap:6px;width:100%;margin-top:4px}
+.quiz-materia-chip{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:5px 12px;font-size:0.75rem;color:var(--text2);cursor:pointer;transition:all 0.2s}
+.quiz-materia-chip:hover,.quiz-materia-chip.active{border-color:#6C63FF;color:#A78BFA;background:#6C63FF11}
 .week-tabs-row{display:flex;align-items:center;gap:6px;margin-bottom:18px;flex-wrap:wrap;width:100%;min-width:0}
 .week-tab{font-family:'Outfit',sans-serif;font-size:0.78rem;font-weight:600;padding:6px 14px;border-radius:99px;border:1.5px solid var(--border);background:var(--card);color:var(--text2);cursor:pointer;transition:all 0.2s}
 .week-tab:hover{border-color:#6C63FF;color:var(--text)}
@@ -290,9 +326,80 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
 .acc-row-name{flex:1;color:var(--text2)}
 .acc-row-val{font-family:'Outfit',sans-serif;font-weight:700}
 
+
+/* ── Login / Auth ── */
+.auth-overlay{position:fixed;inset:0;background:var(--bg);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px}
+.auth-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:36px 32px;width:100%;max-width:400px;box-shadow:var(--shadow)}
+.auth-logo{font-family:'Outfit',sans-serif;font-size:1.6rem;font-weight:800;background:linear-gradient(135deg,#8B83FF,#A78BFA,#EC4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;text-align:center;margin-bottom:6px}
+.auth-sub{text-align:center;font-size:0.82rem;color:var(--text3);margin-bottom:28px}
+.auth-tabs{display:flex;gap:0;background:var(--bg);border-radius:8px;padding:3px;margin-bottom:24px}
+.auth-tab{flex:1;text-align:center;padding:7px;border-radius:6px;cursor:pointer;font-size:0.82rem;font-weight:600;color:var(--text2);transition:all 0.2s;border:none;background:none;font-family:'Outfit',sans-serif}
+.auth-tab.active{background:var(--card);color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,0.3)}
+.auth-form-group{margin-bottom:14px}
+.auth-label{display:block;font-size:0.78rem;color:var(--text2);margin-bottom:5px;font-weight:500}
+.auth-input{width:100%;background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:10px 13px;font-size:0.9rem;font-family:'DM Sans',sans-serif;outline:none;transition:border-color 0.2s}
+.auth-input:focus{border-color:#6C63FF}
+.auth-btn{width:100%;background:linear-gradient(135deg,#6C63FF,#A78BFA);color:#fff;border:none;border-radius:8px;padding:11px;font-size:0.9rem;font-weight:700;font-family:'Outfit',sans-serif;cursor:pointer;margin-top:6px;transition:opacity 0.2s}
+.auth-btn:hover{opacity:0.9}
+.auth-btn:disabled{opacity:0.5;cursor:default}
+.auth-error{color:#EF5350;font-size:0.8rem;text-align:center;margin-top:8px;min-height:18px}
+.auth-success{color:#66BB6A;font-size:0.8rem;text-align:center;margin-top:8px}
+.auth-config{margin-top:16px;padding:12px;background:var(--bg);border-radius:8px;border:1px solid var(--border)}
+.auth-config summary{font-size:0.78rem;color:var(--text3);cursor:pointer}
+.auth-config input{width:100%;margin-top:6px;background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:6px;padding:6px 10px;font-size:0.75rem;font-family:monospace;outline:none}
+/* ── User bar ── */
+.user-bar{display:flex;align-items:center;gap:10px;margin-left:10px}
+.user-email{font-size:0.78rem;color:var(--text2);max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btn-logout{font-size:0.73rem;padding:4px 10px;background:none;border:1px solid var(--border);color:var(--text3);border-radius:6px;cursor:pointer;font-family:'Outfit',sans-serif;transition:all 0.2s}
+.btn-logout:hover{border-color:#EF5350;color:#EF5350}
+/* ── Spaced Repetition ── */
+.sr-badge{font-size:0.68rem;font-weight:700;padding:2px 7px;border-radius:99px;margin-left:6px}
+.sr-badge.due{background:#FF525222;color:#FF7070;border:1px solid #FF525244}
+.sr-badge.new{background:#6C63FF22;color:#A78BFA;border:1px solid #6C63FF44}
+.sr-badge.known{background:#4CAF5022;color:#66BB6A;border:1px solid #4CAF5044}
+.sr-info{font-size:0.75rem;color:var(--text3);margin-top:4px;text-align:right}
+.quiz-wrong-queue{background:#FF525211;border:1px solid #FF525233;border-radius:8px;padding:8px 14px;font-size:0.8rem;color:#FF7070;margin-bottom:12px;display:none}
+
 </style>
 </head>
 <body>
+
+<!-- ═══ AUTH OVERLAY ═══ -->
+<div class="auth-overlay" id="auth-overlay">
+  <div class="auth-card">
+    <div class="auth-logo">OAB — Planner</div>
+    <div class="auth-sub">46º Exame de Ordem · Acesse sua conta</div>
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tab-login-btn" onclick="switchAuthTab('login')">Entrar</button>
+      <button class="auth-tab" id="tab-signup-btn" onclick="switchAuthTab('signup')">Criar conta</button>
+    </div>
+    <div id="auth-login-form">
+      <div class="auth-form-group">
+        <label class="auth-label">E-mail</label>
+        <input type="email" class="auth-input" id="auth-email" placeholder="seu@email.com" onkeydown="if(event.key==='Enter')doLogin()">
+      </div>
+      <div class="auth-form-group">
+        <label class="auth-label">Senha</label>
+        <input type="password" class="auth-input" id="auth-pass" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()">
+      </div>
+      <button class="auth-btn" id="auth-login-btn" onclick="doLogin()">Entrar</button>
+      <div class="auth-error" id="auth-error"></div>
+    </div>
+    <div id="auth-signup-form" style="display:none">
+      <div class="auth-form-group">
+        <label class="auth-label">E-mail</label>
+        <input type="email" class="auth-input" id="auth-signup-email" placeholder="seu@email.com">
+      </div>
+      <div class="auth-form-group">
+        <label class="auth-label">Senha (mínimo 6 caracteres)</label>
+        <input type="password" class="auth-input" id="auth-signup-pass" placeholder="••••••••">
+      </div>
+      <button class="auth-btn" id="auth-signup-btn" onclick="doSignup()">Criar conta</button>
+      <div class="auth-error" id="auth-signup-error"></div>
+    </div>
+  </div>
+</div>
+
 
 <div id="exam-overlay" class="exam-overlay" style="display:none">
   <div class="exam-overlay-title">OAB — Planner de Estudos</div>
@@ -333,6 +440,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
   <button class="main-tab active" onclick="switchMainTab('planejamento')">📅 Planejamento</button>
   <button class="main-tab" onclick="switchMainTab('materias')">📚 Matérias</button>
   <button class="main-tab" onclick="switchMainTab('estatisticas')">📊 Estatísticas</button>
+  <button class="main-tab" onclick="switchMainTab('questoes')">📝 Questões</button>
 </nav>
 
 <div class="tab-content active" id="tab-planejamento">
@@ -390,6 +498,29 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
   <div class="stats-section" id="hard-topics-section" style="display:none">
     <div class="stats-section-title">🔥 Tópicos Difíceis (Dificuldade ≥ 7)</div>
     <div class="hard-topics-list" id="hard-topics-list"></div>
+  </div>
+</div>
+
+<div class="tab-content" id="tab-questoes">
+  <div class="page-title">📝 Questões</div>
+  <div class="quiz-container" style="max-width:780px;margin:0 auto">
+    <div class="quiz-filters" id="quiz-filters">
+      <div class="quiz-filters-header">Filtrar questões</div>
+      <select class="quiz-select" id="quiz-materia-sel" onchange="onMateriaChange()">
+        <option value="">📚 Todas as matérias</option>
+      </select>
+      <select class="quiz-select" id="quiz-tema-sel" onchange="updateQuizCount()">
+        <option value="">📂 Todos os temas</option>
+      </select>
+      <select class="quiz-select" id="quiz-origem-sel" onchange="updateQuizCount()">
+        <option value="">📋 Todos os exames</option>
+      </select>
+      <label class="quiz-check"><input type="checkbox" id="quiz-random"> 🔀 Aleatório</label>
+      <span class="quiz-count" id="quiz-count">carregando...</span>
+      <button class="btn btn-primary" onclick="startQuiz()">▶ Iniciar Quiz</button>
+    </div>
+    <div class="quiz-wrong-queue" id="sr-notice"></div>
+    <div id="quiz-container"></div>
   </div>
 </div>
 
@@ -771,15 +902,16 @@ var _dragJustEnded=false; // flag para evitar click após drag
 
 function switchMainTab(tab){
   currentMainTab=tab;
-  ['planejamento','materias','estatisticas'].forEach(function(t){
+  ['planejamento','materias','estatisticas','questoes'].forEach(function(t){
     var el=document.getElementById('tab-'+t);
     if(el) el.classList.toggle('active', t===tab);
   });
   document.querySelectorAll('.main-tab').forEach(function(btn,i){
-    btn.classList.toggle('active', ['planejamento','materias','estatisticas'][i]===tab);
+    btn.classList.toggle('active', ['planejamento','materias','estatisticas','questoes'][i]===tab);
   });
   if(tab==='materias') renderMaterias();
   if(tab==='estatisticas') renderStats();
+  if(tab==='questoes') initQuiz();
 }
 
 // Calcula total de semanas até 2 dias antes da prova
@@ -1626,9 +1758,12 @@ document.addEventListener('DOMContentLoaded', function(){
   if(btnTrocar){
     btnTrocar.addEventListener('click', function(){ showExamModal(); });
   }
+  initSupabase();
+  checkSession();
   loadProfile();
   loadExamChoice();
   if(!selectedExam){ showExamModal(); }
+  checkSession();
   loadState();
   renderWeekTabs();
   populateSemanaSelects();
@@ -2077,6 +2212,377 @@ function renderAccuracyStats(all){
     checkEl.innerHTML='<div class="stat-card"><div class="stat-num" style="color:#4CAF50">'+checkPct+'%</div><div class="stat-label">Artigos/Pontos Concluídos</div></div>'+
       '<div class="stat-card"><div class="stat-num">'+doneArts+'/'+totalArts+'</div><div class="stat-label">Checklist Total</div></div>';
   }
+}
+
+// ─── Quiz / Questões ────────────────────────────────────────────────────────
+
+var quizState = { current: 0, answered: [], questions: [], started: false };
+
+function initQuiz() {
+  if (!window.QUESTOES_OAB) {
+    var c = document.getElementById('quiz-container');
+    if (c) c.innerHTML = '<div style="text-align:center;padding:40px 20px;color:var(--text2)">⏳ Carregando questões...</div>';
+    var sc = document.createElement('script');
+    sc.src = 'questoes_data.js';
+    sc.onload = function() { initQuiz(); };
+    sc.onerror = function() {
+      if (c) c.innerHTML = '<div style="text-align:center;padding:40px 20px;color:#EF5350">❌ Erro ao carregar questoes_data.js.<br>Certifique-se de que o arquivo está na mesma pasta do HTML.</div>';
+    };
+    document.head.appendChild(sc);
+    return;
+  }
+  var materiasSel = document.getElementById('quiz-materia-sel');
+  var materias = []; var seen = {};
+  QUESTOES_OAB.forEach(function(q){ if (!seen[q.materia]){ seen[q.materia]=1; materias.push(q.materia); } });
+  materias.sort();
+  materiasSel.innerHTML = '<option value="">📚 Todas as matérias</option>' +
+    materias.map(function(m){ return '<option value="'+esc(m)+'">'+esc(m)+'</option>'; }).join('');
+  var origemSel = document.getElementById('quiz-origem-sel');
+  var origens = []; var seenO = {};
+  QUESTOES_OAB.forEach(function(q){ if (q.origem && !seenO[q.origem]){ seenO[q.origem]=1; origens.push(q.origem); } });
+  origens.sort();
+  origemSel.innerHTML = '<option value="">📋 Todos os exames</option>' +
+    origens.map(function(o){ return '<option value="'+esc(o)+'">'+esc(o)+'</option>'; }).join('');
+  onMateriaChange();
+}
+
+function onMateriaChange() {
+  var materia = document.getElementById('quiz-materia-sel').value;
+  var temaSel = document.getElementById('quiz-tema-sel');
+  var temas = []; var seen = {};
+  QUESTOES_OAB.forEach(function(q){
+    if ((!materia || q.materia === materia) && !seen[q.tema]){ seen[q.tema]=1; temas.push(q.tema); }
+  });
+  temas.sort();
+  temaSel.innerHTML = '<option value="">📂 Todos os temas</option>' +
+    temas.map(function(t){ return '<option value="'+esc(t)+'">'+esc(t)+'</option>'; }).join('');
+  updateQuizCount();
+}
+
+function getFilteredQuestions() {
+  if (!window.QUESTOES_OAB) return [];
+  var materia = document.getElementById('quiz-materia-sel').value;
+  var tema = document.getElementById('quiz-tema-sel').value;
+  var origem = document.getElementById('quiz-origem-sel').value;
+  return QUESTOES_OAB.filter(function(q) {
+    if (materia && q.materia !== materia) return false;
+    if (tema && q.tema !== tema) return false;
+    if (origem && q.origem !== origem) return false;
+    return true;
+  });
+}
+
+function updateQuizCount() {
+  var qs = getFilteredQuestions();
+  var el = document.getElementById('quiz-count');
+  if (el) el.textContent = qs.length.toLocaleString('pt-BR') + ' questões';
+}
+
+function startQuiz() {
+  var all = getFilteredQuestions();
+  if (all.length === 0) { alert('Nenhuma questão encontrada com os filtros selecionados.'); return; }
+  var random = document.getElementById('quiz-random').checked;
+  var groups = getDueQuestions(all);
+  var due = groups.due, fresh = groups.fresh;
+  if (random) {
+    due.sort(function(){ return Math.random()-0.5; });
+    fresh.sort(function(){ return Math.random()-0.5; });
+  }
+  var qs = due.concat(fresh);
+  quizState = { current: 0, answered: new Array(qs.length).fill(null), questions: qs, started: true, wrongQueue: [], dueCount: due.length };
+  document.getElementById('quiz-filters').style.display = 'none';
+  var notice = document.getElementById('sr-notice');
+  if (notice) {
+    if (due.length > 0) { notice.style.display = ''; notice.textContent = '🔄 ' + due.length + ' questão(ões) para revisão hoje · ' + fresh.length + ' novas'; }
+    else notice.style.display = 'none';
+  }
+  renderQuiz();
+}
+
+function renderQuiz() {
+  var c = document.getElementById('quiz-container');
+  if (!c) return;
+  var qs = quizState.questions;
+  if (!qs || qs.length === 0) return;
+  var q = qs[quizState.current];
+  var ans = quizState.answered[quizState.current];
+  var answered = quizState.answered.filter(function(a){ return a!==null; }).length;
+  var correct = quizState.answered.filter(function(a,i){ return a!==null && a===qs[i].gabarito; }).length;
+  var pct = Math.round((quizState.current / qs.length) * 100);
+  var alts = ['A','B','C','D'];
+  var altsHtml = alts.map(function(letter) {
+    var cls = 'quiz-alt';
+    if (ans) {
+      if (letter === q.gabarito) cls += ' correct';
+      else if (letter === ans) cls += ' wrong';
+    }
+    var disabled = ans ? 'disabled' : '';
+    return '<button class="'+cls+'" '+disabled+' onclick="answerQuiz(\''+letter+'\')">' +
+      '<span class="alt-letter">'+letter+'</span><span>'+esc(q[letter.toLowerCase()])+'</span></button>';
+  }).join('');
+  var feedbackHtml = '';
+  if (ans) {
+    var comentHtml = q.comentarios ? '<div class="quiz-coment">'+esc(q.comentarios)+'</div>' : '';
+    feedbackHtml = (ans === q.gabarito)
+      ? '<div class="quiz-feedback correct">✅ Correto!</div>' + comentHtml
+      : '<div class="quiz-feedback wrong">❌ Incorreto — Gabarito: '+q.gabarito+'</div>' + comentHtml;
+  }
+  var prevBtn = quizState.current > 0
+    ? '<button class="btn" onclick="quizNav(-1)" style="background:var(--card);border:1px solid var(--border);color:var(--text)">← Anterior</button>'
+    : '<span></span>';
+  var nextBtn = '';
+  if (ans) {
+    nextBtn = quizState.current < qs.length - 1
+      ? '<button class="btn btn-primary" onclick="quizNav(1)">Próxima →</button>'
+      : '<button class="btn btn-primary" onclick="showQuizResult()">Ver Resultado</button>';
+  }
+  c.innerHTML =
+    '<div class="quiz-header">' +
+      '<div style="display:flex;align-items:center;gap:10px">' +
+        '<span class="quiz-progress">Questão '+(quizState.current+1)+' de '+qs.length+'</span>' +
+        '<button class="btn btn-secondary" onclick="backToFilters()" style="font-size:0.75rem;padding:4px 10px">&#8592; Filtros</button>' +
+      '</div>' +
+      '<span class="quiz-score">&#10003; '+correct+' &middot; &#10007; '+(answered-correct)+'</span>' +
+    '</div>' +
+    '<div class="quiz-progress-bar"><div class="quiz-progress-bar-fill" style="width:'+pct+'%"></div></div>' +
+    '<div class="quiz-card">' +
+      '<div class="quiz-disciplina">'+esc(q.materia)+' &middot; '+esc(q.tema)+'</div>' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">' +
+      '<span style="font-size:0.72rem;color:var(--text3)">'+esc(q.origem)+'</span>' +
+      srCardBadge(q.id) +
+      '</div>' +
+      '<div class="quiz-enunciado">'+esc(q.enunciado)+'</div>' +
+      '<div class="quiz-alternativas">'+altsHtml+'</div>' +
+      feedbackHtml +
+    '</div>' +
+    '<div class="quiz-nav">'+prevBtn+nextBtn+'</div>';
+}
+
+function answerQuiz(letter) {
+  if (quizState.answered[quizState.current] !== null) return;
+  quizState.answered[quizState.current] = letter;
+  var q = quizState.questions[quizState.current];
+  var correct = (letter === q.gabarito);
+  srUpdate(q.id, correct);
+  if (!correct) {
+    var already = quizState.wrongQueue.some(function(x){ return x.id === q.id; });
+    if (!already) quizState.wrongQueue.push(q);
+  }
+  renderQuiz();
+}
+
+function quizNav(dir) {
+  quizState.current = Math.max(0, Math.min(quizState.questions.length-1, quizState.current+dir));
+  renderQuiz();
+}
+
+function backToFilters() {
+  quizState = { current: 0, answered: [], questions: [], started: false };
+  var f = document.getElementById('quiz-filters');
+  if (f) f.style.display = '';
+  var c = document.getElementById('quiz-container');
+  if (c) c.innerHTML = '';
+}
+
+function srCardBadge(qid) {
+  var card = srGetCard(qid);
+  if (!card.dueDate) return '<span class="sr-badge new">NOVA</span>';
+  if (new Date(card.dueDate) <= new Date()) return '<span class="sr-badge due">REVISÃO</span>';
+  var days = Math.round((new Date(card.dueDate) - new Date()) / 86400000);
+  return '<span class="sr-badge known">+' + days + 'd</span>';
+}
+
+function showQuizResult() {
+  var c = document.getElementById('quiz-container');
+  if (!c) return;
+  var qs = quizState.questions;
+  var answered = quizState.answered.filter(function(a){ return a!==null; }).length;
+  var correct = quizState.answered.filter(function(a,i){ return a!==null && a===qs[i].gabarito; }).length;
+  var wrong = answered - correct;
+  var pct = answered > 0 ? Math.round((correct/answered)*100) : 0;
+  var emoji = pct >= 70 ? '🎉' : pct >= 50 ? '😊' : '📖';
+  var wrongHtml = '';
+  if (quizState.wrongQueue && quizState.wrongQueue.length > 0) {
+    wrongHtml =
+      '<div style="background:#FF525211;border:1px solid #FF525233;border-radius:10px;padding:14px;margin:16px 0;text-align:left">' +
+        '<div style="font-size:0.82rem;font-weight:700;color:#FF7070;margin-bottom:6px">🔄 ' + quizState.wrongQueue.length + ' questão(ões) errada(s)</div>' +
+        '<div style="font-size:0.78rem;color:var(--text2)">Agendadas para repetição espaçada. Clique abaixo para refazê-las agora.</div>' +
+        '<button class="btn btn-primary" style="margin-top:10px;background:#FF5252" onclick="retryWrongQuestions()">↺ Refazer só as erradas</button>' +
+      '</div>';
+  }
+  c.innerHTML =
+    '<div class="quiz-result">' +
+      '<div class="quiz-result-score">' + emoji + ' ' + correct + '/' + answered + '</div>' +
+      '<div class="quiz-result-label">' + pct + '% de aproveitamento &nbsp;·&nbsp; ✅ ' + correct + ' &nbsp;·&nbsp; ❌ ' + wrong + '</div>' +
+      wrongHtml +
+      '<div style="display:flex;gap:10px;justify-content:center;margin-top:20px">' +
+        '<button class="btn btn-secondary" onclick="backToFilters()">&#8592; Filtros</button>' +
+        '<button class="btn btn-primary" onclick="startQuizAgain()">&#8635; Refazer</button>' +
+      '</div>' +
+    '</div>';
+}
+
+function retryWrongQuestions() {
+  var wrongQs = (quizState.wrongQueue || []).slice();
+  if (wrongQs.length === 0) return;
+  wrongQs.sort(function(){ return Math.random()-0.5; });
+  quizState = { current: 0, answered: new Array(wrongQs.length).fill(null), questions: wrongQs, started: true, wrongQueue: [], dueCount: wrongQs.length };
+  var notice = document.getElementById('sr-notice');
+  if (notice) { notice.textContent = '🔄 Refazendo ' + wrongQs.length + ' questão(ões) errada(s)'; notice.style.display = ''; }
+  renderQuiz();
+}
+
+function startQuizAgain() {
+  var qs = quizState.questions;
+  quizState.current = 0;
+  quizState.answered = new Array(qs.length).fill(null);
+  renderQuiz();
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// SUPABASE · AUTH · REPETIÇÃO ESPAÇADA
+// ══════════════════════════════════════════════════════════════════════════════
+
+var SUPABASE_URL = 'https://qnnfhdbmwwsrjfthhgbk.supabase.co';
+var SUPABASE_KEY = 'sb_publishable_Htgb741Tbkb7bYSJIDkK3A_VTwZ4SoR';
+var _supabase = null;
+var currentUser = null;
+var srProgress = {};
+
+function loadSupabaseConfig() {
+  try {
+    var cfg = JSON.parse(localStorage.getItem('oab_sb_config') || '{}');
+    if (cfg.url) { SUPABASE_URL = cfg.url; var el=document.getElementById('sb-url-input'); if(el) el.value=cfg.url; }
+    if (cfg.key) { SUPABASE_KEY = cfg.key; var el2=document.getElementById('sb-key-input'); if(el2) el2.value=cfg.key; }
+  } catch(e) {}
+}
+function saveSupabaseConfig() {
+  var url = (document.getElementById('sb-url-input')||{}).value||'';
+  var key = (document.getElementById('sb-key-input')||{}).value||'';
+  SUPABASE_URL = url.trim(); SUPABASE_KEY = key.trim();
+  localStorage.setItem('oab_sb_config', JSON.stringify({url:SUPABASE_URL, key:SUPABASE_KEY}));
+}
+function initSupabase() {
+  loadSupabaseConfig();
+  if (!SUPABASE_URL || !SUPABASE_KEY) return null;
+  try { _supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); return _supabase; }
+  catch(e) { console.warn('Supabase init failed:', e); return null; }
+}
+function switchAuthTab(tab) {
+  document.getElementById('auth-login-form').style.display = tab==='login' ? '' : 'none';
+  document.getElementById('auth-signup-form').style.display = tab==='signup' ? '' : 'none';
+  document.getElementById('tab-login-btn').classList.toggle('active', tab==='login');
+  document.getElementById('tab-signup-btn').classList.toggle('active', tab==='signup');
+  document.getElementById('auth-error').textContent = '';
+}
+async function doLogin() {
+  var email=(document.getElementById('auth-email')||{}).value||'';
+  var pass=(document.getElementById('auth-pass')||{}).value||'';
+  var errEl=document.getElementById('auth-error');
+  var btn=document.getElementById('auth-login-btn');
+  if (!email||!pass) { errEl.textContent='Preencha e-mail e senha.'; return; }
+  if (!_supabase) {
+    errEl.textContent='Configure o Supabase primeiro (clique em ⚙️ abaixo).';
+    document.getElementById('auth-config').open=true; return;
+  }
+  btn.disabled=true; btn.textContent='Entrando...'; errEl.textContent='';
+  try {
+    var res=await _supabase.auth.signInWithPassword({email:email.trim(), password:pass});
+    if (res.error) throw res.error;
+    currentUser=res.data.user; onAuthSuccess();
+  } catch(e) { errEl.textContent=e.message||'Erro ao entrar.'; }
+  finally { btn.disabled=false; btn.textContent='Entrar'; }
+}
+async function doSignup() {
+  var email=(document.getElementById('auth-signup-email')||{}).value||'';
+  var pass=(document.getElementById('auth-signup-pass')||{}).value||'';
+  var errEl=document.getElementById('auth-signup-error');
+  var btn=document.getElementById('auth-signup-btn');
+  if (!email||!pass) { errEl.textContent='Preencha todos os campos.'; return; }
+  if (pass.length<6) { errEl.textContent='Senha deve ter ao menos 6 caracteres.'; return; }
+  if (!_supabase) {
+    errEl.textContent='Configure o Supabase primeiro.';
+    document.getElementById('auth-config').open=true; return;
+  }
+  btn.disabled=true; btn.textContent='Criando...'; errEl.textContent='';
+  try {
+    var res=await _supabase.auth.signUp({email:email.trim(), password:pass});
+    if (res.error) throw res.error;
+    if (res.data.user && res.data.session) { currentUser=res.data.user; onAuthSuccess(); }
+    else { errEl.style.color='#66BB6A'; errEl.textContent='✅ Confirme seu e-mail para ativar a conta.'; }
+  } catch(e) { errEl.textContent=e.message||'Erro ao criar conta.'; }
+  finally { btn.disabled=false; btn.textContent='Criar conta'; }
+}
+async function doLogout() {
+  if (_supabase) await _supabase.auth.signOut();
+  currentUser=null; srProgress={};
+  document.getElementById('user-bar').style.display='none';
+  document.getElementById('auth-overlay').style.display='flex';
+}
+function onAuthSuccess() {
+  document.getElementById('auth-overlay').style.display='none';
+  var el=document.getElementById('user-email-display');
+  if (el && currentUser) el.textContent=currentUser.email;
+  document.getElementById('user-bar').style.display='flex';
+  loadSRProgress();
+}
+async function checkSession() {
+  if (!_supabase) return;
+  try {
+    var res=await _supabase.auth.getSession();
+    if (res.data && res.data.session && res.data.session.user) { currentUser=res.data.session.user; onAuthSuccess(); }
+  } catch(e) {}
+}
+
+// ── SM-2 Simplificado ─────────────────────────────────────────────────────
+function srGetCard(qid) {
+  return srProgress[qid] || {ease:2.5, interval:1, reps:0, dueDate:null, wrongCount:0};
+}
+function srIsDue(qid) {
+  var c=srGetCard(qid);
+  return !c.dueDate || new Date(c.dueDate)<=new Date();
+}
+function srUpdate(qid, correct) {
+  var c=srGetCard(qid);
+  if (correct) {
+    c.wrongCount=0;
+    if (c.reps===0) c.interval=1;
+    else if (c.reps===1) c.interval=3;
+    else c.interval=Math.round(c.interval*c.ease);
+    c.reps++;
+    c.ease=Math.max(1.3, c.ease+0.1);
+  } else {
+    c.wrongCount=(c.wrongCount||0)+1;
+    c.reps=0; c.interval=1;
+    c.ease=Math.max(1.3, c.ease-0.2);
+  }
+  var next=new Date(); next.setDate(next.getDate()+c.interval);
+  c.dueDate=next.toISOString();
+  srProgress[qid]=c;
+  saveSRProgress(qid, c);
+}
+function getDueQuestions(all) {
+  var now=new Date(), due=[], fresh=[];
+  all.forEach(function(q) {
+    var c=srGetCard(q.id);
+    if (!c.dueDate || new Date(c.dueDate)<=now) due.push(q);
+    else fresh.push(q);
+  });
+  due.sort(function(a,b){ return (srGetCard(a.id).dueDate||'0')<(srGetCard(b.id).dueDate||'0')?-1:1; });
+  return {due:due, fresh:fresh};
+}
+async function loadSRProgress() {
+  if (!_supabase||!currentUser) return;
+  try {
+    var res=await _supabase.from('sr_progress').select('question_id,ease,interval,reps,due_date,wrong_count').eq('user_id',currentUser.id);
+    if (res.data) res.data.forEach(function(r){ srProgress[r.question_id]={ease:r.ease,interval:r.interval,reps:r.reps,dueDate:r.due_date,wrongCount:r.wrong_count||0}; });
+  } catch(e) { console.warn('loadSRProgress:', e); }
+}
+async function saveSRProgress(qid, card) {
+  if (!_supabase||!currentUser) return;
+  try {
+    await _supabase.from('sr_progress').upsert({user_id:currentUser.id,question_id:qid,ease:card.ease,interval:card.interval,reps:card.reps,due_date:card.dueDate,wrong_count:card.wrongCount||0,updated_at:new Date().toISOString()},{onConflict:'user_id,question_id'});
+  } catch(e) { console.warn('saveSRProgress:', e); }
 }
 
 </script>

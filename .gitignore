@@ -24,6 +24,9 @@ questoes.js
 desktop.ini
 Thumbs.db
 
+# Credenciais
+.env
+
 # Outros
 *.js
 OAB/
